@@ -9,10 +9,10 @@ os.chdir(script_dir)
 
 Handler = http.server.SimpleHTTPRequestHandler
 
-class MyTCPServer(socketserver.TCPServer):
+class TCPtvmedia(socketserver.TCPServer):
     allow_reuse_address = True
 
-with MyTCPServer(("0.0.0.0", PORT), Handler) as httpd:
+with TCPtvmedia(("0.0.0.0", PORT), Handler) as httpd:
     print(f"server is ready in http://localhost:{PORT}")
     try:
         httpd.serve_forever()
